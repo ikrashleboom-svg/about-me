@@ -61,17 +61,19 @@
       <h2 id="projects-title" data-i18n="projects.title">Проекты</h2>
       <div class="cards">
         <article class="card">
-          <h3 data-i18n="projects.site.title">Эта страница</h3>
+          <h3 id="project-site" data-i18n="projects.site.title">Эта страница</h3>
           <p data-i18n="projects.site.text">Личная страница на чистом HTML, CSS и JavaScript без фреймворков.</p>
-          <a href="https://github.com/ikrashleboom-svg/about-me" data-i18n="projects.site.link">Исходный код</a>
+          <a href="https://github.com/ikrashleboom-svg/about-me" aria-describedby="project-site" data-i18n="projects.link">Исходный код</a>
         </article>
         <article class="card">
-          <h3 data-i18n="projects.p2.title">Проект 2</h3>
-          <p data-i18n="projects.placeholder.text">Краткое описание проекта: задача, решение, результат.</p>
+          <h3 id="project-sheker" data-i18n="projects.sheker.title">Sheker Coffee</h3>
+          <p data-i18n="projects.sheker.text">Командный сайт кофейни в AITU: шесть страниц на HTML, CSS, Bootstrap и jQuery. Моя часть — главная страница, стили, светлая/тёмная тема и версия для слабовидящих.</p>
+          <a href="https://github.com/ikrashleboom-svg/midterm-web" aria-describedby="project-sheker" data-i18n="projects.link">Исходный код</a>
         </article>
         <article class="card">
-          <h3 data-i18n="projects.p3.title">Проект 3</h3>
-          <p data-i18n="projects.placeholder.text">Краткое описание проекта: задача, решение, результат.</p>
+          <h3 id="project-builder" data-i18n="projects.builder.title">Coffee Builder</h3>
+          <p data-i18n="projects.builder.text">Учебный проект на Java: паттерн Builder на примере заказа кофе. Из одних и тех же шагов собирается и объект заказа, и текстовый чек.</p>
+          <a href="https://github.com/ikrashleboom-svg/coffee-builder-pattern" aria-describedby="project-builder" data-i18n="projects.link">Исходный код</a>
         </article>
       </div>
     </section>
