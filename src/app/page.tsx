@@ -1,7 +1,21 @@
+import { DocumentLanguage } from "@/components/DocumentLanguage";
+import { About, Contact, Hero, Projects, Skills } from "@/components/Sections";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+
 export default function Home() {
   return (
-    <main className="mx-auto max-w-[960px] px-4 py-18">
-      <h1 className="text-[clamp(2rem,6vw,3.25rem)] leading-[1.2] font-bold">Азимбек Амандыков</h1>
-    </main>
+    <>
+      <DocumentLanguage />
+      <SiteHeader />
+      <main id="main" tabIndex={-1} className="mx-auto max-w-[960px] px-4 focus:outline-none">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
+      </main>
+      <SiteFooter buildYear={new Date().getFullYear()} />
+    </>
   );
 }

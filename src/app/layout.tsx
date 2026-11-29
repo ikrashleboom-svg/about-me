@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Азимбек Амандыков",
-  description:
-    "Азимбек Амандыков — студент Software Engineering в Astana IT University: навыки, проекты и контакты.",
-};
+// <title> and <meta name="description"> are rendered by DocumentLanguage so
+// they follow the RU/EN switch; the server renders the Russian version.
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
