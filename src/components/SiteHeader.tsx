@@ -3,6 +3,7 @@
 import { navItems } from "@/lib/content";
 import { useT } from "@/lib/language";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
   const t = useT();
@@ -39,6 +40,7 @@ export function SiteHeader() {
             ))}
           </ul>
           <LanguageSwitch />
+          <ThemeToggle />
         </nav>
       </header>
     </>
