@@ -1,0 +1,86 @@
+export const languages = ["ru", "en"] as const;
+export type Lang = (typeof languages)[number];
+export const defaultLang: Lang = "ru";
+
+export function isLang(value: unknown): value is Lang {
+  return typeof value === "string" && (languages as readonly string[]).includes(value);
+}
+
+const ru = {
+  "meta.title": "Азимбек Амандыков",
+  "meta.description":
+    "Азимбек Амандыков — студент Software Engineering в Astana IT University: навыки, проекты и контакты.",
+  skip: "Перейти к содержимому",
+  "nav.label": "Основная навигация",
+  "nav.about": "Обо мне",
+  "nav.skills": "Навыки",
+  "nav.projects": "Проекты",
+  "nav.contact": "Контакты",
+  "lang.label": "Язык",
+  "theme.toggle": "Тёмная тема",
+  name: "Азимбек Амандыков",
+  "hero.greeting": "Привет, я",
+  "hero.tagline":
+    "Студент 2 курса Software Engineering в Astana IT University. Изучаю веб-разработку и AI-ассистированную разработку с Claude Code.",
+  "about.title": "Обо мне",
+  "about.p1":
+    "Учусь на втором курсе Software Engineering в Astana IT University. Делаю сайты на HTML, CSS и JavaScript, а на Java пишу учебные проекты и разбираю паттерны проектирования.",
+  "about.p2":
+    "Сейчас осваиваю разработку вместе с Claude Code: эта страница сделана с ним — от первой вёрстки до code review, перевода на английский и деплоя.",
+  "skills.title": "Навыки",
+  "projects.title": "Проекты",
+  "projects.link": "Исходный код",
+  "projects.site.title": "Эта страница",
+  "projects.site.text":
+    "Личная страница на Next.js (App Router), TypeScript и Tailwind CSS: два языка, светлая и тёмная темы.",
+  "projects.sheker.title": "Sheker Coffee",
+  "projects.sheker.text":
+    "Командный сайт кофейни в AITU: шесть страниц на HTML, CSS, Bootstrap и jQuery. Моя часть — главная страница, стили, светлая/тёмная тема и версия для слабовидящих.",
+  "projects.builder.title": "Coffee Builder",
+  "projects.builder.text":
+    "Учебный проект на Java: паттерн Builder на примере заказа кофе. Из одних и тех же шагов собирается и объект заказа, и текстовый чек.",
+  "contact.title": "Контакты",
+  "contact.text": "Напишите мне — отвечу всем:",
+} as const;
+
+export type MessageKey = keyof typeof ru;
+
+// Typed against the Russian keys: a missing or extra key fails `npm run build`.
+const en: Record<MessageKey, string> = {
+  "meta.title": "Azimbek Amandykov",
+  "meta.description":
+    "Azimbek Amandykov, Software Engineering student at Astana IT University: skills, projects and contacts.",
+  skip: "Skip to content",
+  "nav.label": "Main navigation",
+  "nav.about": "About",
+  "nav.skills": "Skills",
+  "nav.projects": "Projects",
+  "nav.contact": "Contact",
+  "lang.label": "Language",
+  "theme.toggle": "Dark theme",
+  name: "Azimbek Amandykov",
+  "hero.greeting": "Hi, I'm",
+  "hero.tagline":
+    "2nd-year Software Engineering student at Astana IT University, learning web development and AI-assisted development with Claude Code.",
+  "about.title": "About me",
+  "about.p1":
+    "I'm a second-year Software Engineering student at Astana IT University. I build websites with HTML, CSS and JavaScript, and use Java for course projects and design patterns.",
+  "about.p2":
+    "Right now I'm learning to build software together with Claude Code: this page was made with it, from the first layout to code review, the English translation and deployment.",
+  "skills.title": "Skills",
+  "projects.title": "Projects",
+  "projects.link": "Source code",
+  "projects.site.title": "This page",
+  "projects.site.text":
+    "A personal page built with Next.js (App Router), TypeScript and Tailwind CSS, with two languages and light and dark themes.",
+  "projects.sheker.title": "Sheker Coffee",
+  "projects.sheker.text":
+    "Team website for a coffee stand at AITU: six pages in HTML, CSS, Bootstrap and jQuery. My part: the home page, styles, the light/dark theme and a version for visually impaired users.",
+  "projects.builder.title": "Coffee Builder",
+  "projects.builder.text":
+    "Java course project on the Builder pattern using a coffee order: the same steps produce either an order object or a text receipt.",
+  "contact.title": "Contact",
+  "contact.text": "Drop me a line — I reply to everyone:",
+};
+
+export const messages: Record<Lang, Record<MessageKey, string>> = { ru, en };

@@ -1,81 +1,97 @@
 # about-me
 
-Личная страница «Обо мне»: кто я, чем занимаюсь, какие у меня навыки и проекты, как со мной связаться.
-Страница доступна на русском и английском, есть светлая и тёмная темы, вёрстка адаптирована под телефоны.
+Personal "About me" page of Azimbek Amandykov: who I am, what I do, my skills, projects and how to reach me.
+The page is available in Russian and English, has light and dark themes and works on screens down to 320px.
 
-**Деплой:** https://about-me-eight-theta.vercel.app
+**Live:** https://about-me-eight-theta.vercel.app
 
-## Стек
+## Stack
 
-- **HTML5** — семантическая разметка, ARIA-атрибуты для доступности.
-- **CSS3** — CSS-переменные для тем, Flexbox и Grid, адаптивность через media queries.
-- **JavaScript (ES5, без фреймворков)** — переключение языка и темы, выбор хранится в `localStorage`.
-- **Node.js 18+** — только для `npm run build`, без внешних зависимостей.
+- **Next.js 16** (App Router), statically prerendered
+- **React 19** and **TypeScript**
+- **Tailwind CSS 4**: design tokens are CSS variables exposed as theme colors
+- **ESLint** with `eslint-config-next` (Core Web Vitals, TypeScript and accessibility rules)
+- **Vercel** for hosting
 
-## Структура
+## Project structure
 
-- `index.html` — разметка: приветствие, «Обо мне», навыки, проекты, контакты.
-- `styles.css` — адаптивные стили, светлая и тёмная темы (по умолчанию следует настройке системы).
-- `i18n.js` — все тексты страницы на русском (`ru`) и английском (`en`).
-- `script.js` — переключатели языка и темы, текущий год в футере.
-- `scripts/build.mjs` — проверка страницы и сборка в `dist/`.
+```
+src/
+  app/
+    layout.tsx         Root layout, inline theme script (no flash on load)
+    page.tsx           Page composition
+    globals.css        Design tokens (light/dark) and base styles
+  components/
+    SiteHeader.tsx     Skip link, navigation, language switch, theme toggle
+    Sections.tsx       Hero, About, Skills, Projects, Contact
+    SiteFooter.tsx     Footer with the current year
+    LanguageSwitch.tsx RU/EN buttons
+    ThemeToggle.tsx    Dark theme toggle
+    DocumentLanguage.tsx  Keeps <html lang>, <title> and description in sync
+  lib/
+    i18n.ts            All page copy in Russian and English
+    content.ts         Skills, projects, contacts and navigation
+    language.ts        Language store (stored choice, else browser language)
+    theme.ts           Theme store (stored choice, else system setting)
+    theme-init.ts      Script that applies the stored theme before first paint
+```
 
-## Как запустить локально
+## Run locally
+
+Requires Node.js 20.9 or newer.
 
 ```bash
 git clone https://github.com/ikrashleboom-svg/about-me.git
 cd about-me
-python3 -m http.server 8000
-# откройте http://localhost:8000
+npm install
+npm run dev
+# open http://localhost:3000
 ```
 
-Можно и просто открыть `index.html` в браузере: сервер не обязателен.
+## Scripts
 
-## Сборка
+| Command             | What it does                                   |
+| ------------------- | ---------------------------------------------- |
+| `npm run dev`       | Start the development server                   |
+| `npm run build`     | Production build, including the TypeScript check |
+| `npm run start`     | Serve the production build                     |
+| `npm run lint`      | Run ESLint                                     |
+| `npm run typecheck` | Type-check without building                    |
 
-Нужен Node.js 18+, устанавливать пакеты не требуется:
+## Editing content
 
-```bash
-npm run build
-```
+1. **Text:** edit `src/lib/i18n.ts`. The English dictionary is typed against the Russian keys,
+   so a missing or extra translation fails `npm run build`.
+2. **Skills, projects, contacts:** edit `src/lib/content.ts`. A new project needs a title and
+   text key in both languages in `i18n.ts`.
+3. **Colors:** edit the tokens at the top of `src/app/globals.css` (light and dark values).
 
-Сборка падает с понятной ошибкой, если:
+## Deployment
 
-- ключ перевода отсутствует или пуст хотя бы в одном языке, или в разметке используется неизвестный ключ;
-- у `<img>` нет `alt`, повторяется `id`, ссылка `#якорь` или `aria-labelledby` указывает в никуда;
-- не найден локальный файл, на который ссылается страница.
+The site is deployed on [Vercel](https://vercel.com): https://about-me-eight-theta.vercel.app
 
-Готовый сайт оказывается в `dist/`.
-
-## Как настроить под себя
-
-1. Замените тексты в `i18n.js` — в обоих языках: имя (`name`), разделы, проекты.
-2. В `index.html` поправьте список навыков, ссылки проектов и контакты (email, Telegram).
-   Для нового текста добавьте элементу `data-i18n="ключ"` и сам ключ в `ru` и `en`.
-3. Запустите `npm run build`, чтобы проверить, что ничего не забыто.
-
-## Деплой
-
-Страница развёрнута на [Vercel](https://vercel.com): https://about-me-eight-theta.vercel.app
-
-- Каждый push в `main` автоматически публикуется в продакшен, для других веток Vercel собирает превью.
-- Настройки сборки лежат в `vercel.json`: Vercel запускает `npm run build` и публикует папку `dist/`.
-  Если проверки в сборке не прошли, деплой не выкатывается.
+- Every push to `main` is deployed to production; other branches get preview deployments.
+- `vercel.json` tells Vercel to build the project as Next.js with `npm run build`.
+  If the build fails (for example, a missing translation), the deployment is not published.
 
 ## How it was built
 
-Страница сделана с помощью [Claude Code](https://claude.com/claude-code) — AI-ассистента для программирования,
-который работал прямо в этом репозитории по задачам, поставленным обычным текстом:
+This page was built with [Claude Code](https://claude.com/claude-code), an AI coding assistant that
+worked directly in this repository from plain-language requests:
 
-1. **Первая версия.** По запросу «создай ветку, делай небольшие коммиты и открой PR» Claude Code создал ветку
-   `feature/about-page`, сверстал страницу по шагам (каркас → стили → разделы → переключатель темы)
-   и открыл pull request с описанием изменений.
-2. **Проверка в браузере.** Каждое изменение проверялось в headless Chromium (Playwright): скриншоты
-   на ширине телефона и компьютера, поиск горизонтальной прокрутки и ошибок в консоли.
-3. **Code review.** По запросу «сделай ревью как опытный ревьюер» Claude Code прогнал аудит доступности
-   axe-core (WCAG 2.1 AA) на 375px и нашёл недостаточный контраст, маленькие области нажатия,
-   ошибки ARIA у переключателя, отсутствие английской версии и сборки. Каждую проблему он исправил
-   отдельным коммитом, перепроверил и описал в комментарии к PR.
-4. **Документация.** README тоже написан Claude Code.
+1. **First version.** From "create a branch, make small commits and open a PR", Claude Code created
+   `feature/about-page`, built the page step by step (skeleton → styles → sections → theme toggle)
+   and opened a pull request describing the changes.
+2. **Browser checks.** Every change was checked in headless Chromium (Playwright): screenshots at
+   phone and desktop widths, horizontal scroll and console errors.
+3. **Code review.** Asked to "review it like an experienced reviewer", Claude Code ran an axe-core
+   accessibility audit (WCAG 2.1 AA) at 375px and found low contrast, small tap targets, ARIA issues
+   in the toggle, a missing English version and no build. It fixed each one in a separate commit,
+   re-checked it and summarized the fixes in the PR.
+4. **Real content and deployment.** It filled in the personal details and projects, fixed the Vercel
+   404 (production was deploying an empty `main`) and added the deploy configuration.
+5. **Migration to Next.js.** The static HTML/CSS/JS site was rewritten with Next.js, TypeScript and
+   Tailwind CSS while keeping the content, design, RU/EN switch and dark theme. Old and new versions
+   were compared side by side with screenshots and layout measurements before the old files were removed.
 
-Человек ставил задачи и принимал решения; история коммитов в ветке показывает каждый шаг.
+A human set the tasks and made the decisions; the commit history shows every step.
