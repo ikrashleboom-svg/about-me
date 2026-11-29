@@ -75,6 +75,28 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* Skip link: visible only when focused from the keyboard */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 20;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
 /* Header & navigation */
 .site-header {
   position: sticky;
