@@ -1,2 +1,16 @@
+# dependencies
 node_modules/
-dist/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env
+.env*.local
+
+# misc
+.DS_Store
+npm-debug.log*
+.vercel
