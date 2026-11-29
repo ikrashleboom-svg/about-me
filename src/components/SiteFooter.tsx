@@ -16,7 +16,7 @@ export function SiteFooter({ buildYear }: { buildYear: number }) {
 
   return (
     <footer className="mx-auto max-w-[960px] border-t border-line px-4 pt-6 pb-10 text-[0.9rem] text-muted">
-      <p className="my-4">
+      <p className="my-[1em]">
         &copy; {year} {t("name")}
       </p>
     </footer>
