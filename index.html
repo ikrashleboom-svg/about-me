@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Обо мне</title>
-  <meta name="description" content="Личная страница: кто я, чем занимаюсь и как со мной связаться.">
+  <title data-i18n="meta.title">Обо мне</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Личная страница: кто я, чем занимаюсь и как со мной связаться.">
   <link rel="stylesheet" href="styles.css">
   <script>
     try {
@@ -14,37 +14,41 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
   <header class="site-header">
-    <nav class="nav" aria-label="Основная навигация">
-      <a class="nav__brand" href="#main">Обо мне</a>
+    <nav class="nav" data-i18n-attr="aria-label:nav.label" aria-label="Основная навигация">
+      <a class="nav__brand" href="#main" data-i18n="nav.brand">Обо мне</a>
       <ul class="nav__links">
-        <li><a href="#about">Обо мне</a></li>
-        <li><a href="#skills">Навыки</a></li>
-        <li><a href="#projects">Проекты</a></li>
-        <li><a href="#contact">Контакты</a></li>
+        <li><a href="#about" data-i18n="nav.about">Обо мне</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Навыки</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Проекты</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Контакты</a></li>
       </ul>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Язык">
+        <button type="button" class="lang-switch__btn" data-lang="ru" lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="lang-switch__btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
         <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
-        <span class="visually-hidden">Тёмная тема</span>
+        <span class="visually-hidden" data-i18n="theme.toggle">Тёмная тема</span>
       </button>
     </nav>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Привет, я <span class="accent">Ваше Имя</span></h1>
-      <p class="hero__tagline">Коротко о себе: чем занимаюсь и что мне интересно.</p>
+      <h1 id="hero-title"><span data-i18n="hero.greeting">Привет, я</span> <span class="accent" data-i18n="name">Ваше Имя</span></h1>
+      <p class="hero__tagline" data-i18n="hero.tagline">Коротко о себе: чем занимаюсь и что мне интересно.</p>
     </section>
 
     <section id="about" class="section" aria-labelledby="about-title">
-      <h2 id="about-title">Обо мне</h2>
-      <p>Здесь будет рассказ о себе: откуда я, чему учусь, что вдохновляет и над чем работаю сейчас.</p>
-      <p>Второй абзац — о целях и о том, чем я могу быть полезен.</p>
+      <h2 id="about-title" data-i18n="about.title">Обо мне</h2>
+      <p data-i18n="about.p1">Здесь будет рассказ о себе: откуда я, чему учусь, что вдохновляет и над чем работаю сейчас.</p>
+      <p data-i18n="about.p2">Второй абзац — о целях и о том, чем я могу быть полезен.</p>
     </section>
 
     <section id="skills" class="section" aria-labelledby="skills-title">
-      <h2 id="skills-title">Навыки</h2>
+      <h2 id="skills-title" data-i18n="skills.title">Навыки</h2>
       <ul class="tags">
         <li>HTML</li>
         <li>CSS</li>
@@ -55,27 +59,27 @@
     </section>
 
     <section id="projects" class="section" aria-labelledby="projects-title">
-      <h2 id="projects-title">Проекты</h2>
+      <h2 id="projects-title" data-i18n="projects.title">Проекты</h2>
       <div class="cards">
         <article class="card">
-          <h3>Эта страница</h3>
-          <p>Личная страница на чистом HTML, CSS и JavaScript без сборщиков.</p>
-          <a href="https://github.com/ikrashleboom-svg/about-me">Исходный код</a>
+          <h3 data-i18n="projects.site.title">Эта страница</h3>
+          <p data-i18n="projects.site.text">Личная страница на чистом HTML, CSS и JavaScript без фреймворков.</p>
+          <a href="https://github.com/ikrashleboom-svg/about-me" data-i18n="projects.site.link">Исходный код</a>
         </article>
         <article class="card">
-          <h3>Проект 2</h3>
-          <p>Краткое описание проекта: задача, решение, результат.</p>
+          <h3 data-i18n="projects.p2.title">Проект 2</h3>
+          <p data-i18n="projects.placeholder.text">Краткое описание проекта: задача, решение, результат.</p>
         </article>
         <article class="card">
-          <h3>Проект 3</h3>
-          <p>Краткое описание проекта: задача, решение, результат.</p>
+          <h3 data-i18n="projects.p3.title">Проект 3</h3>
+          <p data-i18n="projects.placeholder.text">Краткое описание проекта: задача, решение, результат.</p>
         </article>
       </div>
     </section>
 
     <section id="contact" class="section" aria-labelledby="contact-title">
-      <h2 id="contact-title">Контакты</h2>
-      <p>Буду рада/рад знакомству — пишите:</p>
+      <h2 id="contact-title" data-i18n="contact.title">Контакты</h2>
+      <p data-i18n="contact.text">Напишите мне — отвечу всем:</p>
       <ul class="contacts">
         <li><a href="https://github.com/ikrashleboom-svg">GitHub</a></li>
         <li><a href="mailto:you@example.com">Email</a></li>
@@ -85,8 +89,9 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year">2026</span> Ваше Имя</p>
+    <p>&copy; <span id="year">2026</span> <span data-i18n="name">Ваше Имя</span></p>
   </footer>
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
