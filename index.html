@@ -6,6 +6,12 @@
   <title>Обо мне</title>
   <meta name="description" content="Личная страница: кто я, чем занимаюсь и как со мной связаться.">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var t = localStorage.getItem("about-me-theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +23,10 @@
         <li><a href="#projects">Проекты</a></li>
         <li><a href="#contact">Контакты</a></li>
       </ul>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Переключить тему">🌙</button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+        <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        <span class="visually-hidden">Тёмная тема</span>
+      </button>
     </nav>
   </header>
 
