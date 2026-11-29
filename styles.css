@@ -263,3 +263,10 @@ h2 {
     transform: none;
   }
 }
+
+@media (max-width: 600px) {
+  .nav__links {
+    order: 3;
+    width: 100%;
+  }
+}
