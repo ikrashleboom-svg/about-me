@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { contacts, education, projects, skills } from "@/lib/content";
 import type { MessageKey } from "@/lib/i18n";
-import { useT } from "@/lib/language";
+import { useLang, useT } from "@/lib/language";
 
 function Section({ id, title, children }: { id: string; title: MessageKey; children: ReactNode }) {
   const t = useT();
@@ -109,17 +109,25 @@ export function Projects() {
 
 export function Contact() {
   const t = useT();
+  const lang = useLang();
+  const linkClass =
+    "inline-block rounded-card border border-line bg-surface px-4 py-2 no-underline hover:border-accent";
 
   return (
     <Section id="contact" title="contact.title">
       <p className="my-4">{t("contact.text")}</p>
       <ul className="flex flex-wrap gap-3">
+        <li>
+          <a
+            href={`/${lang}/cv`}
+            className="inline-block rounded-card bg-accent px-4 py-2 font-semibold text-bg no-underline"
+          >
+            {t("contact.cv")}
+          </a>
+        </li>
         {contacts.map((contact) => (
           <li key={contact.label}>
-            <a
-              href={contact.href}
-              className="inline-block rounded-card border border-line bg-surface px-4 py-2 no-underline hover:border-accent"
-            >
+            <a href={contact.href} className={linkClass}>
               {contact.label}
             </a>
           </li>

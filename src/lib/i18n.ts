@@ -53,6 +53,7 @@ const ru = {
   "projects.builder.text":
     "Учебный проект на Java: паттерн Builder на примере заказа кофе. Из одних и тех же шагов собирается и объект заказа, и текстовый чек.",
   "contact.title": "Контакты",
+  "contact.cv": "Резюме",
   "contact.text": "Напишите мне — отвечу всем:",
 } as const;
 
@@ -101,6 +102,7 @@ const en: Record<MessageKey, string> = {
   "projects.builder.text":
     "Java course project on the Builder pattern using a coffee order: the same steps produce either an order object or a text receipt.",
   "contact.title": "Contact",
+  "contact.cv": "CV",
   "contact.text": "Drop me a line — I reply to everyone:",
 };
 

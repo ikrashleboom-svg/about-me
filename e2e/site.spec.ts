@@ -241,3 +241,41 @@ test.describe("metadata", () => {
     expect(xml).toContain("<loc>https://about-me-eight-theta.vercel.app/en</loc>");
   });
 });
+
+test.describe("cv", () => {
+  for (const lang of ["ru", "en"] as const) {
+    test(`${lang} CV links a PDF that matches the current content`, async ({ page, request }) => {
+      await page.goto(`/${lang}/cv`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        lang === "ru" ? "Азимбек Амандыков" : "Azimbek Amandykov",
+      );
+
+      const hash = await page.locator('meta[name="cv-content-hash"]').getAttribute("content");
+      const manifest = await (await request.get("/cv/manifest.json")).json();
+      expect(manifest[lang].hash, "The CV PDF is out of date: run `npm run cv:pdf`").toBe(hash);
+
+      const download = page.getByRole("link", { name: lang === "ru" ? "Скачать PDF" : "Download PDF" });
+      const pdf = await request.get((await download.getAttribute("href"))!);
+      expect(pdf.status()).toBe(200);
+      expect(pdf.headers()["content-type"]).toContain("application/pdf");
+    });
+  }
+
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`CV page has no axe violations in the ${colorScheme} theme`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto("/ru/cv");
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
+        .analyze();
+      expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      expect(await hasHorizontalOverflow(page)).toBe(false);
+    });
+  }
+
+  test("home page links to the CV", async ({ page }) => {
+    await page.goto("/en");
+    await page.getByRole("link", { name: "CV", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/cv$/);
+  });
+});

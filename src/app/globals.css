@@ -79,3 +79,32 @@
     }
   }
 }
+
+/* Printing and the CV PDF: A4, always the light theme on a white page. */
+@page {
+  size: A4;
+  margin: 10mm 14mm;
+}
+
+@media print {
+  /* :not(#print) only raises specificity above the dark-theme selectors. */
+  :root:not(#print) {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --muted: #5b636e;
+    --border: #e4e1da;
+    --accent: #2459bd;
+    --accent-soft: #e6eefc;
+    color-scheme: light;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
