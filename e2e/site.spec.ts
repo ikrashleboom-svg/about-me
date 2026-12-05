@@ -174,8 +174,8 @@ test.describe("language", () => {
 });
 
 test.describe("theme", () => {
-  const darkBackground = "rgb(20, 22, 26)";
-  const lightBackground = "rgb(251, 250, 247)";
+  const darkBackground = "rgb(26, 25, 23)";
+  const lightBackground = "rgb(247, 245, 240)";
   const background = (page: Page) =>
     page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 

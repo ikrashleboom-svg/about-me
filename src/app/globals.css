@@ -1,37 +1,38 @@
 @import "tailwindcss";
 
-/* Design tokens. Light theme by default, dark via data-theme or the system. */
+/* Design tokens: warm paper, ink and one brick-red accent.
+   Light theme by default, dark via data-theme or the system. */
 :root {
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --text: #1f2328;
-  --muted: #5b636e;
-  --border: #e4e1da;
-  --accent: #2459bd;
-  --accent-soft: #e6eefc;
+  --bg: #f7f5f0;
+  --surface: #fffefb;
+  --text: #1c1b19;
+  --muted: #5e5a53;
+  --border: #e2ddd3;
+  --accent: #a8361f;
+  --accent-soft: #f5e3da;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #14161a;
-  --surface: #1c1f24;
-  --text: #e8eaed;
-  --muted: #9aa3ad;
-  --border: #2c3038;
-  --accent: #7aa7ff;
-  --accent-soft: #1f2a40;
+  --bg: #1a1917;
+  --surface: #23221f;
+  --text: #ece8e1;
+  --muted: #a39d93;
+  --border: #34322d;
+  --accent: #ec8a6c;
+  --accent-soft: #3b2720;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #14161a;
-    --surface: #1c1f24;
-    --text: #e8eaed;
-    --muted: #9aa3ad;
-    --border: #2c3038;
-    --accent: #7aa7ff;
-    --accent-soft: #1f2a40;
+    --bg: #1a1917;
+    --surface: #23221f;
+    --text: #ece8e1;
+    --muted: #a39d93;
+    --border: #34322d;
+    --accent: #ec8a6c;
+    --accent-soft: #3b2720;
     color-scheme: dark;
   }
 }
@@ -46,8 +47,9 @@
   --color-line: var(--border);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --radius-card: 14px;
+  --radius-card: 6px;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -62,9 +64,26 @@
     line-height: 1.6;
   }
 
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
   a {
     color: var(--accent);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
   }
 
   a:focus-visible,
@@ -91,11 +110,11 @@
   :root:not(#print) {
     --bg: #ffffff;
     --surface: #ffffff;
-    --text: #1f2328;
-    --muted: #5b636e;
-    --border: #e4e1da;
-    --accent: #2459bd;
-    --accent-soft: #e6eefc;
+    --text: #1c1b19;
+    --muted: #5e5a53;
+    --border: #e2ddd3;
+    --accent: #a8361f;
+    --accent-soft: #f5e3da;
     color-scheme: light;
   }
 
