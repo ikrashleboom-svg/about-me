@@ -98,6 +98,18 @@ export default async function CvPage({ params }: Props) {
             <p className="mt-1">{data.education.details}</p>
           </CvSection>
 
+          <CvSection title={data.labels.achievements}>
+            {data.achievements.map((item) => (
+              <div key={item.name}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 className="font-bold">{item.name}</h3>
+                  <p className="text-muted">{item.period}</p>
+                </div>
+                <p className="mt-1">{item.details}</p>
+              </div>
+            ))}
+          </CvSection>
+
           <CvSection title={data.labels.projects}>
             <div className="grid gap-4 print:gap-2">
               {data.projects.map((project) => (

@@ -20,6 +20,8 @@ const ru = {
   "nav.about": "Обо мне",
   "nav.education": "Образование",
   "nav.skills": "Навыки",
+  "nav.achievements": "Награды",
+  "nav.process": "Как я работаю",
   "nav.projects": "Проекты",
   "nav.contact": "Контакты",
   "lang.label": "Язык",
@@ -38,6 +40,22 @@ const ru = {
   "education.program": "Software Engineering · 2025–2028 · группа SE-2539",
   "education.text":
     "Сейчас на втором курсе. Профильные курсы: веб-разработка, паттерны проектирования (Software Design Patterns), проектирование и анализ алгоритмов.",
+  "achievements.title": "Награды",
+  "achievements.greenhouse.title": "Smart City Kyzylorda Hackathon",
+  "achievements.greenhouse.meta": "2-е место · направление «Моделирование» · 2022",
+  "achievements.greenhouse.text":
+    "Областной хакатон IT-проектов в Кызылорде. Наша команда GreenHouse собрала макет умной теплицы с подсветкой, вентилятором, поливом и LCD-дисплеем. Я отвечал за код и написал его целиком на C++. Приз — 50 000 ₸.",
+  "achievements.greenhouse.alt":
+    "Макет умной теплицы GreenHouse: прозрачный корпус с LED-подсветкой, вентилятором и LCD-дисплеем, рядом ёмкость с водой для полива и провода к плате",
+  "process.title": "Как я работаю с Claude Code",
+  "process.text":
+    "Этот сайт я делаю вместе с Claude Code так же, как работают в команде: каждая задача — отдельная ветка и pull request с описанием, CI проверяет линтер, типы, сборку и тесты, а в main нельзя попасть без зелёных проверок. Процесс видно по pull request'ам:",
+  "process.pr1": "Первая версия страницы и code review: вёрстка на 375px, доступность, переводы",
+  "process.pr4": "Переезд на Next.js, TypeScript и Tailwind CSS без потери контента и дизайна",
+  "process.pr5": "CI в GitHub Actions: end-to-end тесты Playwright и проверка доступности axe",
+  "process.pr6":
+    "Русская и английская версии на своих адресах и резюме, PDF которого CI держит актуальным",
+  "process.pr7": "Новая палитра с проверкой контраста по WCAG AA",
   "projects.title": "Проекты",
   "projects.link": "Исходный код",
   "projects.sdp.title": "E-Commerce Shopping Cart",
@@ -54,7 +72,7 @@ const ru = {
     "Учебный проект на Java: паттерн Builder на примере заказа кофе. Из одних и тех же шагов собирается и объект заказа, и текстовый чек.",
   "contact.title": "Контакты",
   "contact.cv": "Резюме",
-  "contact.text": "Напишите мне — отвечу всем:",
+  "contact.text": "Ищу стажировку в веб- или AI-разработке. Напишите мне — отвечу всем:",
 } as const;
 
 export type MessageKey = keyof typeof ru;
@@ -69,6 +87,8 @@ const en: Record<MessageKey, string> = {
   "nav.about": "About",
   "nav.education": "Education",
   "nav.skills": "Skills",
+  "nav.achievements": "Awards",
+  "nav.process": "How I work",
   "nav.projects": "Projects",
   "nav.contact": "Contact",
   "lang.label": "Language",
@@ -87,6 +107,23 @@ const en: Record<MessageKey, string> = {
   "education.program": "Software Engineering · 2025–2028 · group SE-2539",
   "education.text":
     "Currently in my second year. Core courses: web development, Software Design Patterns, and design and analysis of algorithms.",
+  "achievements.title": "Awards",
+  "achievements.greenhouse.title": "Smart City Kyzylorda Hackathon",
+  "achievements.greenhouse.meta": "2nd place · Modelling track · 2022",
+  "achievements.greenhouse.text":
+    "Regional IT project hackathon in Kyzylorda. Our team GreenHouse built a smart greenhouse model with lighting, a fan, watering and an LCD display. I was responsible for the code and wrote all of it in C++. Prize: 50,000 KZT.",
+  "achievements.greenhouse.alt":
+    "GreenHouse smart greenhouse model: a transparent case with LED lighting, a fan and an LCD display, next to a water tank for watering and wires to the board",
+  "process.title": "How I work with Claude Code",
+  "process.text":
+    "I build this site with Claude Code the way a team works: every task gets its own branch and a pull request with a description, CI runs lint, type checks, the build and tests, and nothing reaches main without green checks. The pull requests show the process:",
+  "process.pr1":
+    "First version of the page and code review: 375px layout, accessibility, translations",
+  "process.pr4": "Move to Next.js, TypeScript and Tailwind CSS keeping all content and design",
+  "process.pr5": "CI in GitHub Actions: Playwright end-to-end tests and axe accessibility checks",
+  "process.pr6":
+    "Russian and English versions at their own URLs and a CV whose PDF CI keeps up to date",
+  "process.pr7": "New palette with WCAG AA contrast checks",
   "projects.title": "Projects",
   "projects.link": "Source code",
   "projects.sdp.title": "E-Commerce Shopping Cart",
@@ -103,7 +140,8 @@ const en: Record<MessageKey, string> = {
     "Java course project on the Builder pattern using a coffee order: the same steps produce either an order object or a text receipt.",
   "contact.title": "Contact",
   "contact.cv": "CV",
-  "contact.text": "Drop me a line — I reply to everyone:",
+  "contact.text":
+    "I'm looking for an internship in web or AI development. Drop me a line — I reply to everyone:",
 };
 
 export const messages: Record<Lang, Record<MessageKey, string>> = { ru, en };

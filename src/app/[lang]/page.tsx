@@ -1,4 +1,13 @@
-import { About, Contact, Education, Hero, Projects, Skills } from "@/components/Sections";
+import {
+  About,
+  Achievements,
+  Contact,
+  Education,
+  Hero,
+  Process,
+  Projects,
+  Skills,
+} from "@/components/Sections";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
@@ -10,8 +19,10 @@ export default function Home() {
         <Hero />
         <About />
         <Education />
+        <Achievements />
         <Skills />
         <Projects />
+        <Process />
         <Contact />
       </main>
       <SiteFooter buildYear={new Date().getFullYear()} />

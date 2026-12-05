@@ -18,6 +18,7 @@ type Cv = {
     contacts: string;
     summary: string;
     education: string;
+    achievements: string;
     projects: string;
     skills: string;
     back: string;
@@ -26,6 +27,7 @@ type Cv = {
   };
   summary: string;
   education: { school: string; program: string; period: string; details: string };
+  achievements: { name: string; period: string; details: string }[];
   projects: CvProject[];
   skills: { group: string; items: string }[];
 };
@@ -58,6 +60,7 @@ export const cv: Record<Lang, Cv> = {
       contacts: "Контакты",
       summary: "О себе",
       education: "Образование",
+      achievements: "Награды",
       projects: "Проекты",
       skills: "Навыки",
       back: "На главную",
@@ -73,15 +76,23 @@ export const cv: Record<Lang, Cv> = {
       details:
         "Группа SE-2539. Профильные курсы: веб-разработка, Software Design Patterns, проектирование и анализ алгоритмов.",
     },
+    achievements: [
+      {
+        name: "Smart City Kyzylorda Hackathon — 2-е место",
+        period: "2022",
+        details:
+          "Направление «Моделирование». Команда GreenHouse: макет умной теплицы; весь код на C++ писал я.",
+      },
+    ],
     projects: [
       {
         name: "E-Commerce Shopping Cart",
         stack: "Java 21, JavaFX, SQLite (JDBC), AspectJ, Gradle",
         summary:
-          "Финальный проект курса Software Design Patterns: магазин одежды с консольным и графическим интерфейсом. Команда из трёх человек.",
+          "Финальный проект курса Software Design Patterns: магазин одежды с JavaFX-интерфейсом, команда из трёх человек.",
         points: [
-          "Реализовал паттерн Adapter: строки данных внешнего поставщика превращаются в товары каталога.",
-          "Реализовал паттерн Observer: при изменении цен у поставщика корзина пересчитывается автоматически.",
+          "Реализовал паттерн Adapter: данные внешнего поставщика превращаются в товары каталога.",
+          "Реализовал паттерн Observer: корзина пересчитывается, когда поставщик меняет цены.",
         ],
         href: links.sdp,
       },
@@ -109,13 +120,13 @@ export const cv: Record<Lang, Cv> = {
         name: "Coffee Builder",
         stack: "Java",
         summary:
-          "Паттерн Builder на примере заказа кофе: из одних и тех же шагов собирается объект заказа или текстовый чек.",
+          "Паттерн Builder на примере заказа кофе: одни и те же шаги собирают заказ или текстовый чек.",
         points: [],
         href: links.builder,
       },
     ],
     skills: [
-      { group: "Языки", items: "Java, JavaScript, TypeScript, HTML, CSS" },
+      { group: "Языки", items: "Java, C++, JavaScript, TypeScript, HTML, CSS" },
       {
         group: "Фреймворки и библиотеки",
         items: "Next.js, React, Tailwind CSS, Bootstrap, jQuery, JavaFX",
@@ -124,7 +135,7 @@ export const cv: Record<Lang, Cv> = {
       {
         group: "Подходы",
         items:
-          "Паттерны проектирования (Builder, Strategy, Adapter, Observer), доступность (WCAG), code review, разработка с Claude Code",
+          "Паттерны (Builder, Strategy, Adapter, Observer), доступность (WCAG), code review, разработка с Claude Code",
       },
     ],
   },
@@ -135,6 +146,7 @@ export const cv: Record<Lang, Cv> = {
       contacts: "Contacts",
       summary: "Summary",
       education: "Education",
+      achievements: "Awards",
       projects: "Projects",
       skills: "Skills",
       back: "Home page",
@@ -150,6 +162,14 @@ export const cv: Record<Lang, Cv> = {
       details:
         "Group SE-2539. Core courses: web development, Software Design Patterns, design and analysis of algorithms.",
     },
+    achievements: [
+      {
+        name: "Smart City Kyzylorda Hackathon — 2nd place",
+        period: "2022",
+        details:
+          "Modelling track. Team GreenHouse: a smart greenhouse model; I wrote all of its code in C++.",
+      },
+    ],
     projects: [
       {
         name: "E-Commerce Shopping Cart",
@@ -192,7 +212,7 @@ export const cv: Record<Lang, Cv> = {
       },
     ],
     skills: [
-      { group: "Languages", items: "Java, JavaScript, TypeScript, HTML, CSS" },
+      { group: "Languages", items: "Java, C++, JavaScript, TypeScript, HTML, CSS" },
       {
         group: "Frameworks and libraries",
         items: "Next.js, React, Tailwind CSS, Bootstrap, jQuery, JavaFX",

@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import type { ReactNode } from "react";
-import { contacts, education, projects, skills } from "@/lib/content";
+import greenhouse from "@/assets/greenhouse.jpg";
+import { achievements, contacts, education, projects, pullRequests, skills } from "@/lib/content";
 import type { MessageKey } from "@/lib/i18n";
 import { useLang, useT } from "@/lib/language";
 
@@ -63,6 +65,35 @@ export function Education() {
   );
 }
 
+const achievementImages = { "achievement-greenhouse": greenhouse };
+
+export function Achievements() {
+  const t = useT();
+
+  return (
+    <Section id="achievements" title="achievements.title">
+      {achievements.map((item) => (
+        <div
+          key={item.id}
+          className="grid gap-5 rounded-card border border-line bg-surface p-5 sm:grid-cols-[minmax(0,300px)_1fr]"
+        >
+          <Image
+            src={achievementImages[item.id]}
+            alt={t(item.alt)}
+            sizes="(min-width: 640px) 300px, 100vw"
+            className="h-auto w-full rounded-[4px]"
+          />
+          <div>
+            <h3 className="mb-1 text-[1.15rem] leading-[1.2] font-bold">{t(item.title)}</h3>
+            <p className="mb-3 font-medium text-accent">{t(item.meta)}</p>
+            <p className="text-muted">{t(item.text)}</p>
+          </div>
+        </div>
+      ))}
+    </Section>
+  );
+}
+
 export function Skills() {
   return (
     <Section id="skills" title="skills.title">
@@ -102,6 +133,24 @@ export function Projects() {
           </article>
         ))}
       </div>
+    </Section>
+  );
+}
+
+export function Process() {
+  const t = useT();
+
+  return (
+    <Section id="process" title="process.title">
+      <p className="my-4 max-w-[70ch]">{t("process.text")}</p>
+      <ol className="grid gap-2">
+        {pullRequests.map((pr) => (
+          <li key={pr.number} className="grid grid-cols-[3rem_1fr] items-baseline">
+            <span className="font-mono text-[0.9rem] text-muted">#{pr.number}</span>
+            <a href={pr.href}>{t(pr.text)}</a>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }
