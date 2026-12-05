@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { languages } from "@/lib/i18n";
 
 // Preview card for links shared in messengers and social networks.
 // Latin text only: the default font of ImageResponse has no Cyrillic glyphs.
@@ -6,6 +7,11 @@ import { ImageResponse } from "next/og";
 export const alt = "Azimbek Amandykov — Software Engineering student at Astana IT University";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+// Prerender one image per language at build time.
+export function generateStaticParams() {
+  return languages.map((lang) => ({ lang }));
+}
 
 export default function OpengraphImage() {
   return new ImageResponse(
