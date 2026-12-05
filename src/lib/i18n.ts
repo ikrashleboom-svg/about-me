@@ -18,6 +18,7 @@ const ru = {
   skip: "Перейти к содержимому",
   "nav.label": "Основная навигация",
   "nav.about": "Обо мне",
+  "nav.education": "Образование",
   "nav.skills": "Навыки",
   "nav.projects": "Проекты",
   "nav.contact": "Контакты",
@@ -33,8 +34,15 @@ const ru = {
   "about.p2":
     "Сейчас осваиваю разработку вместе с Claude Code: эта страница сделана с ним — от первой вёрстки до code review, перевода на английский и деплоя.",
   "skills.title": "Навыки",
+  "education.title": "Образование",
+  "education.program": "Software Engineering · 2025–2028 · группа SE-2539",
+  "education.text":
+    "Сейчас на втором курсе. Профильные курсы: веб-разработка, паттерны проектирования (Software Design Patterns), проектирование и анализ алгоритмов.",
   "projects.title": "Проекты",
   "projects.link": "Исходный код",
+  "projects.sdp.title": "E-Commerce Shopping Cart",
+  "projects.sdp.text":
+    "Финальный проект курса Software Design Patterns: магазин одежды на Java 21 с консольным и JavaFX-интерфейсом, SQLite и AspectJ. Команда из трёх человек; моя часть — паттерны Adapter (каталог поставщика) и Observer (цены в корзине обновляются сами).",
   "projects.site.title": "Эта страница",
   "projects.site.text":
     "Личная страница на Next.js (App Router), TypeScript и Tailwind CSS: два языка, светлая и тёмная темы.",
@@ -58,6 +66,7 @@ const en: Record<MessageKey, string> = {
   skip: "Skip to content",
   "nav.label": "Main navigation",
   "nav.about": "About",
+  "nav.education": "Education",
   "nav.skills": "Skills",
   "nav.projects": "Projects",
   "nav.contact": "Contact",
@@ -73,8 +82,15 @@ const en: Record<MessageKey, string> = {
   "about.p2":
     "Right now I'm learning to build software together with Claude Code: this page was made with it, from the first layout to code review, the English translation and deployment.",
   "skills.title": "Skills",
+  "education.title": "Education",
+  "education.program": "Software Engineering · 2025–2028 · group SE-2539",
+  "education.text":
+    "Currently in my second year. Core courses: web development, Software Design Patterns, and design and analysis of algorithms.",
   "projects.title": "Projects",
   "projects.link": "Source code",
+  "projects.sdp.title": "E-Commerce Shopping Cart",
+  "projects.sdp.text":
+    "Final project for the Software Design Patterns course: a clothing store in Java 21 with a console and a JavaFX interface, SQLite and AspectJ. Team of three; my part was the Adapter (supplier catalog) and Observer (cart prices update automatically) patterns.",
   "projects.site.title": "This page",
   "projects.site.text":
     "A personal page built with Next.js (App Router), TypeScript and Tailwind CSS, with two languages and light and dark themes.",
