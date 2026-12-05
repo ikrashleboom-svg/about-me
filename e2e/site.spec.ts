@@ -21,7 +21,7 @@ const hasHorizontalOverflow = (page: Page) =>
 test.describe("content", () => {
   test("renders every section without console errors", async ({ page }) => {
     const errors = collectErrors(page);
-    await page.goto("/");
+    await page.goto("/ru");
 
     await expect(page).toHaveTitle("Азимбек Амандыков");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Привет, я Азимбек Амандыков");
@@ -37,7 +37,7 @@ test.describe("content", () => {
   });
 
   test("has unique ids and valid in-page references", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/ru");
     const problems = await page.evaluate(() => {
       const found: string[] = [];
       const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
@@ -67,13 +67,13 @@ test.describe("content", () => {
 
 test.describe("layout", () => {
   test("has no horizontal overflow", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/ru");
     expect(await hasHorizontalOverflow(page)).toBe(false);
   });
 
   test("fits a 320px screen", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    await page.goto("/");
+    await page.goto("/ru");
     expect(await hasHorizontalOverflow(page)).toBe(false);
   });
 });
@@ -82,7 +82,7 @@ test.describe("accessibility", () => {
   for (const colorScheme of ["light", "dark"] as const) {
     test(`has no axe violations in the ${colorScheme} theme`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
-      await page.goto("/");
+      await page.goto("/ru");
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
         .analyze();
@@ -94,7 +94,7 @@ test.describe("accessibility", () => {
   }
 
   test("skip link moves focus to the main content", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/ru");
     await page.keyboard.press("Tab");
     const skipLink = page.getByRole("link", { name: "Перейти к содержимому" });
     await expect(skipLink).toBeFocused();
@@ -105,40 +105,66 @@ test.describe("accessibility", () => {
 });
 
 test.describe("language", () => {
-  test("switches to English and remembers the choice", async ({ page }) => {
+  test("/ redirects by browser language", async ({ page }) => {
     await page.goto("/");
-    const en = page.getByRole("button", { name: "EN", exact: true });
-    await expect(en).toHaveAttribute("aria-pressed", "false");
-
-    await en.click();
-    const expectEnglish = async () => {
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hi, I'm Azimbek Amandykov");
-      await expect(page.locator("html")).toHaveAttribute("lang", "en");
-      await expect(page).toHaveTitle("Azimbek Amandykov");
-      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-        "content",
-        /Software Engineering student/,
-      );
-      await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
-      await expect(page.getByRole("button", { name: "EN", exact: true })).toHaveAttribute(
-        "aria-pressed",
-        "true",
-      );
-    };
-    await expectEnglish();
-
-    await page.reload();
-    await expectEnglish();
+    await expect(page).toHaveURL(/\/ru$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "ru");
   });
 
   test.describe("with an English browser", () => {
     test.use({ locale: "en-US" });
 
-    test("picks English automatically", async ({ page }) => {
+    test("/ redirects to English", async ({ page }) => {
       await page.goto("/");
-      await expect(page.locator("html")).toHaveAttribute("lang", "en");
+      await expect(page).toHaveURL(/\/en$/);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hi, I'm Azimbek Amandykov");
     });
+  });
+
+  test("/en is served in English from the server", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page).toHaveTitle("Azimbek Amandykov");
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /Software Engineering student/,
+    );
+    await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "EN", exact: true })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
+  test("links both languages for search engines", async ({ page }) => {
+    await page.goto("/ru");
+    const href = (hreflang: string) =>
+      page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`).getAttribute("href");
+    expect(await href("ru")).toBe("https://about-me-eight-theta.vercel.app/ru");
+    expect(await href("en")).toBe("https://about-me-eight-theta.vercel.app/en");
+    expect(await href("x-default")).toBe("https://about-me-eight-theta.vercel.app");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://about-me-eight-theta.vercel.app/ru",
+    );
+  });
+
+  test("switch keeps the section and remembers the choice", async ({ page }) => {
+    await page.goto("/ru#projects");
+    await page.getByRole("link", { name: "EN", exact: true }).click();
+    await expect(page).toHaveURL(/\/en#projects$/);
+    await expect(page.getByRole("heading", { level: 2, name: "Projects" })).toBeVisible();
+
+    // The Russian browser now gets English on "/" because of the saved choice.
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/en$/);
+  });
+
+  test("unknown pages show the 404 page", async ({ page }) => {
+    const response = await page.goto("/de");
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Страница не найдена");
+    await expect(page.getByRole("link", { name: "Home page" })).toHaveAttribute("href", "/en");
   });
 });
 
@@ -150,7 +176,7 @@ test.describe("theme", () => {
 
   test("follows the system dark theme", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("/");
+    await page.goto("/ru");
     await expect(page.getByRole("button", { name: "Тёмная тема" })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -160,7 +186,7 @@ test.describe("theme", () => {
 
   test("toggle switches the theme and remembers it", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
-    await page.goto("/");
+    await page.goto("/ru");
     const toggle = page.getByRole("button", { name: "Тёмная тема" });
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
     expect(await background(page)).toBe(lightBackground);
@@ -178,7 +204,7 @@ test.describe("theme", () => {
 
 test.describe("metadata", () => {
   test("links an icon and a social preview that load", async ({ page, request }) => {
-    await page.goto("/");
+    await page.goto("/ru");
     const icon = await page.locator('link[rel="icon"]').getAttribute("href");
     const appleIcon = await page.locator('link[rel="apple-touch-icon"]').getAttribute("href");
     const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
@@ -205,6 +231,8 @@ test.describe("metadata", () => {
 
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.status()).toBe(200);
-    expect(await sitemap.text()).toContain("<loc>https://about-me-eight-theta.vercel.app</loc>");
+    const xml = await sitemap.text();
+    expect(xml).toContain("<loc>https://about-me-eight-theta.vercel.app/ru</loc>");
+    expect(xml).toContain("<loc>https://about-me-eight-theta.vercel.app/en</loc>");
   });
 });

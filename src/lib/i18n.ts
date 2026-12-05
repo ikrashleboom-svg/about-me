@@ -2,6 +2,11 @@ export const languages = ["ru", "en"] as const;
 export type Lang = (typeof languages)[number];
 export const defaultLang: Lang = "ru";
 
+/** Cookie with the language the visitor picked; the proxy reads it on "/". */
+export const LANG_COOKIE = "lang";
+
+export const ogLocale: Record<Lang, string> = { ru: "ru_RU", en: "en_US" };
+
 export function isLang(value: unknown): value is Lang {
   return typeof value === "string" && (languages as readonly string[]).includes(value);
 }
