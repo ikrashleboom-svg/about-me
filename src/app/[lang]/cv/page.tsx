@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function CvSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t border-line pt-4 print:pt-2">
-      <h2 className="mb-3 text-[0.85rem] print:mb-2 font-bold tracking-[0.08em] text-accent uppercase">
+      <h2 className="mb-3 font-sans text-[0.8rem] font-bold tracking-[0.1em] text-accent uppercase print:mb-2">
         {title}
       </h2>
       {children}
@@ -70,7 +70,7 @@ export default async function CvPage({ params }: Props) {
           className="mx-auto my-6 grid max-w-[820px] gap-6 rounded-card border border-line bg-surface px-6 py-8 sm:px-10 print:m-0 print:max-w-none print:gap-3 print:rounded-none print:border-0 print:p-0"
         >
           <header>
-            <h1 className="text-[2rem] leading-[1.15] font-bold">{messages[lang].name}</h1>
+            <h1 className="text-[2.1rem] leading-[1.15]">{messages[lang].name}</h1>
             <p className="mt-1 text-[1.05rem] text-muted">{data.headline}</p>
             <ul
               aria-label={data.labels.contacts}
