@@ -14,3 +14,8 @@ next-env.d.ts
 .DS_Store
 npm-debug.log*
 .vercel
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
