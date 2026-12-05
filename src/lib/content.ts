@@ -6,7 +6,30 @@ export const education = {
   text: "education.text",
 } as const satisfies Record<string, string>;
 
-export const skills = ["Java", "JavaScript", "HTML/CSS", "Git"] as const;
+export const skills = ["Java", "C++", "JavaScript", "HTML/CSS", "Git"] as const;
+
+export const achievements = [
+  {
+    id: "achievement-greenhouse",
+    title: "achievements.greenhouse.title",
+    meta: "achievements.greenhouse.meta",
+    text: "achievements.greenhouse.text",
+    alt: "achievements.greenhouse.alt",
+  },
+] as const satisfies Record<string, string>[];
+
+const repo = "https://github.com/ikrashleboom-svg/about-me";
+
+/** Pull requests of this site that show how it is built. */
+export const pullRequests: { number: number; text: MessageKey; href: string }[] = (
+  [
+    [1, "process.pr1"],
+    [4, "process.pr4"],
+    [5, "process.pr5"],
+    [6, "process.pr6"],
+    [7, "process.pr7"],
+  ] as const
+).map(([number, text]) => ({ number, text, href: `${repo}/pull/${number}` }));
 
 type Project = {
   id: string;
@@ -32,7 +55,7 @@ export const projects: Project[] = [
     id: "project-site",
     title: "projects.site.title",
     text: "projects.site.text",
-    href: "https://github.com/ikrashleboom-svg/about-me",
+    href: repo,
   },
   {
     id: "project-builder",
@@ -56,7 +79,9 @@ export const contacts = [
 export const navItems: { href: string; label: MessageKey }[] = [
   { href: "#about", label: "nav.about" },
   { href: "#education", label: "nav.education" },
+  { href: "#achievements", label: "nav.achievements" },
   { href: "#skills", label: "nav.skills" },
   { href: "#projects", label: "nav.projects" },
+  { href: "#process", label: "nav.process" },
   { href: "#contact", label: "nav.contact" },
 ];

@@ -25,11 +25,24 @@ test.describe("content", () => {
 
     await expect(page).toHaveTitle("Азимбек Амандыков");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Привет, я Азимбек Амандыков");
-    for (const name of ["Обо мне", "Образование", "Навыки", "Проекты", "Контакты"]) {
+    for (const name of [
+      "Обо мне",
+      "Образование",
+      "Награды",
+      "Навыки",
+      "Проекты",
+      "Как я работаю с Claude Code",
+      "Контакты",
+    ]) {
       await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
     }
     await expect(page.locator("article")).toHaveCount(4);
     await expect(page.getByRole("heading", { level: 3, name: "E-Commerce Shopping Cart" })).toBeVisible();
+    await expect(page.getByRole("img", { name: /GreenHouse/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Next\.js, TypeScript/ })).toHaveAttribute(
+      "href",
+      "https://github.com/ikrashleboom-svg/about-me/pull/4",
+    );
     await expect(page.getByRole("link", { name: "Telegram" })).toHaveAttribute(
       "href",
       "https://t.me/aman1ykov_a",
