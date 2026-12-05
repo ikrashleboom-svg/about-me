@@ -15,7 +15,7 @@ function Section({ id, title, children }: { id: string; title: MessageKey; child
       aria-labelledby={headingId}
       className="scroll-mt-16 border-t border-line py-12"
     >
-      <h2 id={headingId} className="mb-4 text-[1.6rem] leading-[1.2] font-bold">
+      <h2 id={headingId} className="mb-4 text-[1.75rem] leading-[1.2]">
         {t(title)}
       </h2>
       {children}
@@ -28,13 +28,12 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="pt-18 pb-14">
-      <h1
-        id="hero-title"
-        className="mb-4 text-[clamp(2rem,6vw,3.25rem)] leading-[1.2] font-bold"
-      >
-        {t("hero.greeting")} <span className="text-accent">{t("name")}</span>
+      <h1 id="hero-title" className="mb-5 text-[clamp(2.1rem,6.5vw,3.5rem)] leading-[1.1]">
+        {t("hero.greeting")} {t("name")}
       </h1>
-      <p className="max-w-[60ch] text-[1.15rem] text-muted">{t("hero.tagline")}</p>
+      <p className="max-w-[60ch] border-l-2 border-accent pl-4 text-[1.15rem] text-muted">
+        {t("hero.tagline")}
+      </p>
     </section>
   );
 }
@@ -71,7 +70,7 @@ export function Skills() {
         {skills.map((skill) => (
           <li
             key={skill}
-            className="rounded-full bg-accent-soft px-3 py-1 text-[0.95rem] font-medium text-accent"
+            className="rounded-[4px] border border-line bg-surface px-2.5 py-0.5 text-[0.95rem]"
           >
             {skill}
           </li>
@@ -90,7 +89,7 @@ export function Projects() {
         {projects.map((project) => (
           <article
             key={project.id}
-            className="rounded-card border border-line bg-surface p-5 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="rounded-card border border-line bg-surface p-5 transition-colors duration-150 hover:border-accent motion-reduce:transition-none"
           >
             <h3 id={project.id} className="mb-2 text-[1.15rem] leading-[1.2] font-bold">
               {t(project.title)}

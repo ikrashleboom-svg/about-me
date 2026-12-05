@@ -24,31 +24,31 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#fbfaf7",
-          color: "#1f2328",
-          borderTop: "16px solid #2459bd",
+          background: "#f7f5f0",
+          color: "#1c1b19",
+          borderTop: "16px solid #a8361f",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg width="64" height="64" viewBox="0 0 32 32">
-            <rect width="32" height="32" rx="7" fill="#2459bd" />
+            <rect width="32" height="32" rx="7" fill="#a8361f" />
             <path
               fill="#fff"
               fillRule="evenodd"
               d="M16 6.5 24.5 25.5h-3.8l-1.7-4.2h-6l-1.7 4.2H7.5Zm0 7.2-1.9 4.7h3.8Z"
             />
           </svg>
-          <div style={{ fontSize: 30, color: "#5b636e" }}>about-me-eight-theta.vercel.app</div>
+          <div style={{ fontSize: 30, color: "#5e5a53" }}>about-me-eight-theta.vercel.app</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 84, lineHeight: 1.1, color: "#2459bd" }}>
+          <div style={{ fontSize: 84, lineHeight: 1.1, color: "#a8361f" }}>
             Azimbek Amandykov
           </div>
           <div style={{ fontSize: 40, lineHeight: 1.3 }}>
             Software Engineering student at Astana IT University
           </div>
         </div>
-        <div style={{ fontSize: 30, color: "#5b636e" }}>
+        <div style={{ fontSize: 30, color: "#5e5a53" }}>
           Web development · Java · AI-assisted development with Claude Code
         </div>
       </div>
