@@ -16,7 +16,7 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#2459bd",
+          background: "#a8361f",
         }}
       >
         <svg width="150" height="150" viewBox="0 0 32 32">
