@@ -11,7 +11,8 @@ The page is available in Russian and English, has light and dark themes and work
 - **React 19** and **TypeScript**
 - **Tailwind CSS 4**: design tokens are CSS variables exposed as theme colors
 - **ESLint** with `eslint-config-next` (Core Web Vitals, TypeScript and accessibility rules)
-- **Vercel** for hosting
+- **Playwright** and **axe-core** for end-to-end and accessibility tests
+- **GitHub Actions** for CI, **Vercel** for hosting
 
 ## Project structure
 
@@ -21,6 +22,9 @@ src/
     layout.tsx         Root layout, inline theme script (no flash on load)
     page.tsx           Page composition
     globals.css        Design tokens (light/dark) and base styles
+    icon.svg           Favicon; apple-icon.tsx renders the iOS icon
+    opengraph-image.tsx  Link preview image for social networks
+    robots.ts, sitemap.ts  robots.txt and sitemap.xml
   components/
     SiteHeader.tsx     Skip link, navigation, language switch, theme toggle
     Sections.tsx       Hero, About, Skills, Projects, Contact
@@ -34,6 +38,11 @@ src/
     language.ts        Language store (stored choice, else browser language)
     theme.ts           Theme store (stored choice, else system setting)
     theme-init.ts      Script that applies the stored theme before first paint
+    site.ts            Public site URL
+e2e/
+  site.spec.ts         End-to-end tests (Playwright + axe)
+.github/workflows/
+  ci.yml               CI: lint, typecheck, build, e2e tests
 ```
 
 ## Run locally
@@ -57,6 +66,29 @@ npm run dev
 | `npm run start`     | Serve the production build                     |
 | `npm run lint`      | Run ESLint                                     |
 | `npm run typecheck` | Type-check without building                    |
+| `npm run test:e2e`  | End-to-end tests against the production build (run `npm run build` first) |
+
+## Tests and CI
+
+`e2e/site.spec.ts` checks the production build in Chromium at 375px and 1200px:
+
+- every section renders with no console errors or failed requests;
+- ids are unique and every `#anchor` and `aria-*` reference points to an existing element;
+- no horizontal scroll, including at 320px;
+- no axe-core violations (WCAG 2.1 AA) in the light and dark themes; the skip link works;
+- RU/EN detection, switching and persistence; the theme toggle and the system theme;
+- the icon, link preview image, `robots.txt` and `sitemap.xml` load.
+
+Run them locally:
+
+```bash
+npx playwright install chromium   # once
+npm run build
+npm run test:e2e
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, typecheck, build and these tests on every
+pull request and every push to `main`. If a run fails, the Playwright report is attached to it.
 
 ## Editing content
 
